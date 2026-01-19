@@ -1,0 +1,70 @@
+﻿@model IEnumerable<SoftwareAccounting.Models.Компьютер>
+
+<h2>Система учёта установленных программных продуктов</h2>
+
+<div class="mb-3">
+    <a class="btn btn-success" asp-action="Create">➕ Добавить компьютер</a>
+    <a class="btn btn-info" asp-controller="ПрограммныеПродукты" asp-action="Index">
+        💾 Программные продукты
+    </a>
+</div>
+
+<div class="mb-3">
+    <strong>Сортировка:</strong>
+    <a asp-route-sort="owner">Владелец</a> |
+    <a asp-route-sort="mac">MAC</a> |
+    <a asp-route-sort="date">Дата проверки</a> |
+    <a asp-route-sort="software">ПО</a> |
+    <a asp-route-sort="license">Тип лицензии</a>
+</div>
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Владелец</th>
+            <th>MAC-адрес</th>
+            <th>Дата проверки</th>
+            <th>ПО</th>
+            <th>Тип лицензии</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Владелец</td>
+                <td>@c.MacАдрес</td>
+                <td>@c.ДатаПроверки.ToShortDateString()</td>
+                <td>
+                    @string.Join(", ",
+                    c.УстановленноеПО
+                    .Select(p => p.ПрограммныйПродукт?.Название ?? "Other"))
+            </td>
+            <td>
+                @string.Join(", ",
+                                c.УстановленноеПО
+                                .Select(p => p.ТипЛицензии.ToString()))
+            </td>
+            <td>
+                <a class="btn btn-primary btn-sm"
+                   asp-controller="Отчёты"
+                   asp-action="Паспорт"
+                   asp-route-id="@c.Id">
+                    📄 Паспорт
+                </a>
+
+                <a class="btn btn-danger btn-sm"
+                   asp-action="Delete"
+                   asp-route-id="@c.Id"
+                   onclick="return confirm('Удалить компьютер полностью?');">
+                    🗑
+                </a>
+            </td>
+        </tr>
+                }
+
+    </tbody>
+</table>

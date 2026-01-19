@@ -1,0 +1,19 @@
+﻿@model SoftwareAccounting.Models.Компьютер
+
+<h2>Редактирование компьютера</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Владелец</label>
+        <input asp-for="Владелец" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">MAC-адрес</label>
+        <input asp-for="MacАдрес" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Сохранить</button>
+</form>

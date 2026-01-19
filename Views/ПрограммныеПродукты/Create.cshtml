@@ -1,0 +1,18 @@
+﻿@model SoftwareAccounting.Models.ПрограммныйПродукт
+
+<h2>Добавить программный продукт</h2>
+
+<form asp-action="Create" method="post">
+    <label>Название ПО</label><br />
+    <input asp-for="Название" /><br /><br />
+
+    <label>Тип ПО</label><br />
+    <input asp-for="ТипПО" /><br /><br />
+
+    <label>Тип лицензии</label><br />
+    <select asp-for="ТипЛицензии"
+            asp-items="Html.GetEnumSelectList<SoftwareAccounting.Models.ТипЛицензии>()">
+    </select><br /><br />
+
+    <button type="submit">Сохранить</button>
+</form>

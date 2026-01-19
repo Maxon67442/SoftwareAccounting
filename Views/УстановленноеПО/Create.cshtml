@@ -1,0 +1,35 @@
+﻿@model SoftwareAccounting.Models.УстановленноеПО
+
+<h2>Установка программного обеспечения</h2>
+
+<form asp-action="Create" method="post">
+
+    <!-- КРИТИЧЕСКИ ВАЖНО -->
+    <input type="hidden" asp-for="КомпьютерId" />
+
+    <label>Программный продукт</label><br />
+    <select asp-for="ПрограммныйПродуктId"
+            asp-items="ViewBag.ПрограммныеПродукты">
+        <option value="">Other</option>
+    </select>
+    <br /><br />
+
+    <label>Тип лицензии</label><br />
+    <select asp-for="ТипЛицензии"
+            asp-items="Html.GetEnumSelectList<SoftwareAccounting.Models.ТипЛицензии>()">
+    </select>
+    <br /><br />
+
+    <label>Дата установки</label><br />
+    <input asp-for="ДатаУстановки" type="date" />
+    <br /><br />
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<br />
+<a asp-controller="Компьютеры"
+   asp-action="Паспорт"
+   asp-route-id="@Model.КомпьютерId">
+    ← Назад к техническому паспорту
+</a>

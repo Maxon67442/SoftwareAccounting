@@ -1,0 +1,65 @@
+﻿@model SoftwareAccounting.Models.Компьютер
+
+<h2>Технический паспорт компьютера</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Владелец</th>
+        <td>@Model.Владелец</td>
+    </tr>
+    <tr>
+        <th>MAC-адрес</th>
+        <td>@Model.MacАдрес</td>
+    </tr>
+    <tr>
+        <th>Дата последней проверки</th>
+        <td>@Model.ДатаПроверки.ToShortDateString()</td>
+    </tr>
+</table>
+
+<a class="btn btn-success mb-3"
+   asp-controller="УстановленноеПО"
+   asp-action="Create"
+   asp-route-компьютерId="@Model.Id">
+    ➕ Добавить ПО
+</a>
+
+<h4>Установленное программное обеспечение</h4>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Название ПО</th>
+            <th>Тип ПО</th>
+            <th>Тип лицензии</th>
+            <th>Дата установки</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var po in Model.УстановленноеПО)
+        {
+            <tr>
+                <td>@(po.ПрограммныйПродукт?.Название ?? "Other")</td>
+                <td>@(po.ПрограммныйПродукт?.ТипПО ?? "—")</td>
+                <td>@po.ТипЛицензии</td>
+                <td>@po.ДатаУстановки.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-danger btn-sm"
+                       asp-controller="УстановленноеПО"
+                       asp-action="Delete"
+                       asp-route-id="@po.Id"
+                       onclick="return confirm('Удалить ПО?');">
+                        🗑
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary"
+   asp-controller="Компьютеры"
+   asp-action="Index">
+    ← На главную
+</a>
